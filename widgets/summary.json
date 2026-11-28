@@ -1,1 +1,1 @@
-{"reportName":"JobFit + Landing UI","testRuns":[],"statistic":{"failed":1,"broken":0,"skipped":0,"passed":27,"unknown":0,"total":28},"time":{"start":1795696540224,"stop":1795696676530,"duration":136306,"minDuration":178,"maxDuration":47609,"sumDuration":271438}}
+{"reportName":"JobFit + Landing UI","testRuns":[],"statistic":{"failed":0,"broken":0,"skipped":0,"passed":28,"unknown":0,"total":28},"time":{"start":1795879237331,"stop":1795879366647,"duration":129316,"minDuration":180,"maxDuration":38551,"sumDuration":226568}}
