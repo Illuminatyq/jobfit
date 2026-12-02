@@ -1,1 +1,0 @@
-scrollWidth=390 clientWidth=390 innerWidth=390

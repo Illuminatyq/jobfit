@@ -1,1 +1,1 @@
-{"name":"JobFit + Landing UI","stats":{"failed":0,"broken":0,"skipped":0,"passed":28,"unknown":0,"total":28},"status":"passed","duration":129316,"createdAt":1795879366647,"plugin":"Allure2","meta":{"reportId":"85bf4f89-9d43-400c-a2e1-9a68e186bfc7","singleFile":false}}
+{"name":"JobFit + Landing UI","stats":{"failed":1,"broken":0,"skipped":0,"passed":27,"unknown":0,"total":28},"status":"failed","duration":104765,"createdAt":1796176441011,"plugin":"Allure2","meta":{"reportId":"59bdaa88-e086-4f06-8449-b732a949f82e","singleFile":false}}
