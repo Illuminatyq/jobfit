@@ -1,1 +1,0 @@
-about, results, experience, projects, pipeline, console, stack, skills, contacts

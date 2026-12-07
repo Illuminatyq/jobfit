@@ -1,0 +1,1 @@
+tabs=6 focused=theme-toggle before=dark after=light
