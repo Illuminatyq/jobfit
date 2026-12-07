@@ -18,7 +18,7 @@ def test_ui02_skill_filters(page: Page, landing_url: str) -> None:
         "«Все» возвращает полный набор."
     )
     lp = LandingPage(page, landing_url)
-    lp.open()
+    lp.open_skills()
     lp.skills_into_view()
     total = lp.visible_cards.count()
     buttons = lp.filter_buttons

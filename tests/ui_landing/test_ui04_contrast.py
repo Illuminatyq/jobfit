@@ -23,7 +23,7 @@ def test_ui04_skill_bar_contrast(page: Page, landing_url: str, theme: str) -> No
     )
     lp = LandingPage(page, landing_url)
     with allure.step("Открываю лендинг, жду готовность секции навыков"):
-        lp.open()
+        lp.open_skills()
         lp.skills_into_view()
     with allure.step(f"Выставляю тему {theme}"):
         lp.set_theme(theme)

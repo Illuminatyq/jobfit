@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from playwright.sync_api import Locator, Page, expect
 
+QA_LAB_PATH = "/qa-lab/"
+
 
 class LandingPage:
     def __init__(self, page: Page, url: str) -> None:
@@ -55,6 +57,13 @@ class LandingPage:
         resp = self.page.goto(self.url, wait_until="domcontentloaded")
         self.status = resp.status if resp is not None else None
         expect(self.page.locator("h1").first).to_be_visible()
+
+    def open_skills(self) -> None:
+        """Expand-фаза: матрица навыков на главной (старый лендинг) или на /qa-lab/ (новый)."""
+        self.open()
+        if self.skill_cards.count() == 0:
+            self.page.goto(self.url.rstrip("/") + QA_LAB_PATH, wait_until="domcontentloaded")
+            expect(self.skill_cards.first).to_be_attached()
 
     def current_theme(self) -> str:
         dark = self.page.evaluate("document.documentElement.classList.contains('dark')")
