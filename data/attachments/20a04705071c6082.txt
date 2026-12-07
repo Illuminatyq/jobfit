@@ -1,1 +1,0 @@
-20:31:00 INFO    [jobfit.adapters.db_repository] saved analysis id=1 coverage=80
