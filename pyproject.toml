@@ -52,7 +52,7 @@ strict = true
 files = ["src"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests/unit", "tests/integration"]
 addopts = "-q --strict-markers --strict-config"
 markers = [
   "unit: pure domain tests",

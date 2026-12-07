@@ -19,8 +19,8 @@ jobs:
   quality:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
@@ -34,8 +34,8 @@ jobs:
     needs: quality
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
@@ -46,14 +46,14 @@ jobs:
           pytest --cov --cov-report=xml --cov-report=term-missing
           --junitxml=junit.xml -m "not integration and not e2e and not ui_landing"
           --alluredir=allure-results
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: test-reports
           path: |
             coverage.xml
             junit.xml
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: allure-unit
@@ -78,8 +78,8 @@ jobs:
     env:
       JOBFIT_DATABASE_URL: postgresql+psycopg://jobfit:jobfit@localhost:5432/jobfit
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
@@ -87,7 +87,7 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: alembic upgrade head
       - run: pytest -m integration --alluredir=allure-results
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: allure-integration
@@ -101,8 +101,8 @@ jobs:
       matrix:
         browser: [chromium, firefox, webkit]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
@@ -118,12 +118,12 @@ jobs:
           fi
           pytest tests/ui_landing -m "$MARKERS" --browser ${{ matrix.browser }} \
             --alluredir=allure-results --tracing=retain-on-failure --output=test-results
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: allure-ui-${{ matrix.browser }}
           path: allure-results
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: traces-${{ matrix.browser }}
@@ -137,36 +137,43 @@ jobs:
       contents: write
       actions: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
           cache: pip
       - run: python -m pip install -U pip
       - run: pip install -e ".[dev]"
       - name: Download allure results
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           pattern: allure-*
-          path: allure-results
-          merge-multiple: true
-      - name: Ensure results dir
-        run: mkdir -p allure-results
+          path: allure-artifacts
       - name: Guard
         id: guard
         run: |
+          mkdir -p allure-results allure-artifacts
+          missing=""
+          for suite in allure-unit allure-integration allure-ui-chromium; do
+            n=$(find "allure-artifacts/$suite" -name '*-result.json' 2>/dev/null | wc -l)
+            echo "$suite: $n"
+            [ "$n" -eq 0 ] && missing="$missing $suite"
+          done
+          for dir in allure-artifacts/*/; do
+            [ -d "$dir" ] && cp -r "$dir". allure-results/
+          done
           count=$(find allure-results -name '*-result.json' | wc -l)
           echo "count=$count" >> "$GITHUB_OUTPUT"
           echo "Allure results: $count"
-          if [ "$count" -eq 0 ]; then
-            echo "::error::Нет allure-результатов, публикация невозможна"
+          if [ -n "$missing" ]; then
+            echo "::error::Нет allure-результатов у:$missing, отчёт был бы неполным"
             exit 1
           fi
       - name: Eval report
         run: python -m jobfit.entrypoints.eval_cli
       - name: Previous report
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         continue-on-error: true
         with:
           ref: gh-pages

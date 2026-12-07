@@ -5,6 +5,9 @@ from playwright.sync_api import Page, expect
 from .attachments import attach_metrics, attach_offenders, attach_png
 from .landing_page import LandingPage
 
+# Допуск на субпиксельное округление рендера (Linux-раннер даёт +1px), согласован с OFFENDERS_JS.
+OVERFLOW_TOLERANCE_PX = 1
+
 
 @allure.epic("Портфолио-лендинг")
 @allure.feature("Адаптив")
@@ -34,5 +37,5 @@ def test_ui06_no_horizontal_scroll(page: Page, landing_url: str, width: int, hei
         attach_png(page, f"fullpage-{width}x{height}", full_page=True)
     with allure.step("Проверяю отсутствие overflow и видимость hero"):
         overflow = metrics["sw"] - metrics["cw"]
-        assert overflow <= 0, f"overflow {overflow}px, виновники: {offenders}"
+        assert overflow <= OVERFLOW_TOLERANCE_PX, f"overflow {overflow}px, виновники: {offenders}"
         expect(page.locator("h1").first).to_be_visible()
