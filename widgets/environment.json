@@ -1,1 +1,1 @@
-[{"values":["4bffe84fc5dacf5650711137c3d4c95a0b9e6139"],"name":"Commit"},{"values":["refs/heads/main"],"name":"Ref"},{"values":["push"],"name":"Trigger"},{"values":["chromium, firefox, webkit"],"name":"Browsers"}]
+[{"values":["4bffe84fc5dacf5650711137c3d4c95a0b9e6139"],"name":"Commit"},{"values":["refs/heads/main"],"name":"Ref"},{"values":["schedule"],"name":"Trigger"},{"values":["chromium, firefox, webkit"],"name":"Browsers"}]
